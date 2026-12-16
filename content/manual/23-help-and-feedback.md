@@ -38,25 +38,26 @@ questions from it rather than from the FAQs.
 
 ### Keeping Doline Store up to date
 
-When a newer version is out, the app says so as it opens (and checks again every
-few hours). To ask straight away, use **Check for updates** under the version at
-the foot of Settings (section 20).
+On a phone, Doline Store is updated through Google Play. To ask straight away,
+use **Check for updates** under the version at the foot of Settings (section 20).
 
-- **"Doline Store 1.7.2 is available"** (whatever the new number is) -- with what is new, **Update** and
-  **Later**. Later puts it off until the next version.
+- **Google Play's update box** comes up when the app opens and Play has a newer
+  version: tap **Update**. It downloads while you keep working; when it is ready
+  the app shows **Update ready** -- tap **Restart** (a few seconds), or **Later**
+  to finish next time. Tapping **No thanks** in Play's box puts that version off
+  until the next one.
 - **"Update Doline Store to continue"** -- this version is too old to sync with
-  the cloud any more, so nothing else opens until it is updated. Anything not yet
-  synced is kept on the phone and goes up once you have updated.
+  the cloud any more, so nothing else opens until it is updated. **Update on
+  Google Play** starts the update. Anything not yet synced is kept on the phone
+  and goes up once you have updated.
 
-**Download update** fetches the new version in the browser; open the downloaded
-file and tap **Update**. Install it over the version you have -- **don't
-uninstall first**, because uninstalling deletes anything on the phone that has
-not reached the cloud. If the phone got Doline Store from Google Play, the
-button says **Update on Google Play** instead.
+A phone that got Doline Store from dolinesystems.com before it was on Google
+Play shows "Doline Store ... is available" instead, and **Update on Google
+Play** opens its Play page: tap **Update** there. **Don't uninstall first**:
+uninstalling deletes anything on the phone that has not reached the cloud.
 
-On versions 1.6.1 and older, the button always opens Google Play, where Doline
-Store is not listed. Update those phones from the download page instead:
-dolinesystems.com/products/doline-store/download.
+On a computer, **Download** (or **Download update**) fetches the new version in the browser; open the
+file and install it over the one you have.
 
 ### Sending feedback
 

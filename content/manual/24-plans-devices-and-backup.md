@@ -44,7 +44,7 @@ paying for a plan" below. The app picks the new plan up as soon as it is paid.
 Headed "Plan". At the top, the plan's name ("Business trial", "Duka", "Free")
 and one line on where it stands -- when a trial ends, when a paid plan renews,
 or that a late payment is in its grace period -- then what the plan costs ("Duka
-is UGX 15,000 a month, or UGX 150,000 a year."; nothing for Free). The button
+is UGX 20,000 a month, or UGX 200,000 a year."; nothing for Free). The button
 under it reads "Upgrade to ...", "Choose a plan", "Renew ..." or, on the top
 plan, "Pay for more time"; a paid plan below the top also has "Pay for more time"
 under its upgrade button. What the next plan costs is beneath them. Each opens
@@ -62,8 +62,15 @@ names the next plan up and what it costs.
   history.
 - **Check my plan again** -- asks the cloud now, for after a plan has been
   changed. The line under the bars says when it was last checked.
+- **Your agent** -- the Doline field agent who signed the shop up: "Signed up
+  with <name> (agent <code>)." and the free time it brings ("You get a free month
+  of Duka after your trial.", or once it runs "Your free Duka runs until …").
+  In the first days after the shop is set up, a shop with no agent can add one:
+  "Did a Doline agent help you set up? Add their 6-digit code." A wrong code says
+  "That code isn't right. Check the 6 digits with your agent."; later it says
+  "Agent codes can only be added in the first days after your shop is set up."
 - **Payments** -- once the account has paid for a plan, each payment: the plan
-  and period with the amount ("Enterprise, a month · UGX 120,000"), the network
+  and period with the amount ("Enterprise, a month · UGX 180,000"), the network
   and date, and **Paid**, **Failed** (with why) or **Waiting**.
 
 ### Choosing and paying for a plan `[Admin only]`
@@ -150,10 +157,12 @@ shows one of these instead of the app:
 - **"This device was signed out"** -- someone signed it out from another device.
   It sends anything it hasn't backed up first, then signs out.
 
-On the limit, the admin chooses one device to keep -- this one or another -- and
-presses "Keep this device, sign out the others" (or "Keep <name>, sign out the
-rest"): "The others upload what they have and sign themselves out. Nothing on
-them is lost." **Move to a bigger plan** opens Choose a plan right there; once it
+On the limit, the admin ticks the device or devices to sign out -- "Choose a
+device to sign out" -- and presses **Sign out 1 device** (or "Sign out 2
+devices"): "The ones you choose upload what they have and sign themselves out.
+Nothing on them is lost, and the others stay signed in." Only as many as the
+plan needs are asked for. **Sign out here instead** keeps every other device
+and lets this one go. **Move to a bigger plan** opens Choose a plan right there; once it
 is paid, the device carries on under the new limit. A device not seen for 60
 days stops counting on its own, so a lost phone frees its place.
 

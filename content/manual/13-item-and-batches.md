@@ -240,9 +240,16 @@ does not touch stock or prices at all -- those come with a batch.
 - **ITEM SPECIFICATIONS** -- key-and-value pairs describing variants: a key like
   Color and values like "Blue, Red". These are what a Range-priced item prices
   against.
-- **PRICING SCHEME** -- Fixed, Unit, Range, Recurring or Menu, the five
-  described in section 10. This decides what the add-to-cart form looks like for
-  the rest of the item's life, so choose it deliberately.
+- **DOES THE PRICE CHANGE WITH ITS SPECS?** -- the item's pricing scheme, as one
+  question with two answers. **No, one price per unit** (Unit pricing, the
+  default): a price per piece, kilo or metre, and optionally per pack, like a box
+  of 12. **Yes, by its specs** (Range pricing): each combination of the specs the
+  price depends on gets its own price and stock, like a laptop at 8 GB / 512 GB
+  and another at 16 GB / 1 TB; pick which specifications the price depends on,
+  after adding them with their options. This decides what the add-to-cart form
+  looks like for the rest of the item's life, so choose it deliberately. Items
+  saved earlier as Fixed, Recurring or Menu show that instead of the question and
+  keep selling as before (section 10); new items can't use them.
 - **ITEM IMAGES** -- at least one is required. "Add main cover Image" sets the
   one that appears on the cards.
 

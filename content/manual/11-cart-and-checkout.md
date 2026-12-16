@@ -7,8 +7,9 @@ phone, and sits permanently beside it on a tablet.
 
 The header reads "Cart", with how many lines it holds ("1 line"), until you
 attach a client, at which point it shows that client's name -- the quickest check
-that you have the right person on a credit sale. With nothing in it, it says
-"Cart is empty".
+that you have the right person on a credit sale. A date fixed from the menu
+(below) shows there too, as in "1 line · Dated 21 Nov 2026". With nothing in it,
+it says "Cart is empty".
 
 ### The lines
 
@@ -16,17 +17,26 @@ Each line shows the item's name, any specs it was bought with, and its quantity
 with minus and plus buttons. The bin icon on a line removes it, after a "Delete
 Item?" confirmation naming the item.
 
-### Cart Actions
+### The cart's menu
 
-![Cart Actions: Add Client and Clear cart](https://downloads.dolinesystems.com/manual/11-cart-actions.png)
+![The cart's menu: Add Client and Clear cart](https://downloads.dolinesystems.com/manual/11-cart-actions.png)
 
-The menu button in the cart's own header opens Cart Actions:
+The ⋯ button in the cart's own header opens its menu, on a phone and on a
+computer alike:
 
-- **Add Client / Change Client** -- attaches a customer to the sale. The form
+- **Fix date** -- for a sale made earlier and rung up now, such as one written
+  down on paper while the till was off. It asks "When was this sale made?" with
+  a calendar; pick the day and press "Use this date". Only today or an earlier
+  day can be picked. The order is recorded on that day and keeps that date when
+  it reaches the cloud, so it counts in that day's reports. Once a date is fixed
+  the item reads **Change date**, and **Use today's date** undoes it. The date is
+  for the next sale only: it goes back to today after each sale and when the
+  cart is cleared.
+- **Add client / Change client** -- attaches a customer to the sale. The form
   lists the shop's saved clients to pick from, with "Create new client" for one
   you do not have yet: Name, Phone and Address, then Save Client. The new client
   is saved to the shop, not just to this sale.
-- **Remove Client** -- only appears once a client is attached. Returns the sale
+- **Remove client** -- only appears once a client is attached. Returns the sale
   to a walk-in.
 - **Clear cart** -- empties it, after a "Clear cart?" confirmation that warns
   the action cannot be undone.
@@ -104,3 +114,19 @@ The cart empties and the order appears in the Orders tab immediately --
 including with no internet, since it was written to the device first. It reaches
 the cloud, and so any other till in the shop, whenever the connection comes
 back. A draft never goes up at all until it is completed.
+
+The sale's **receipt** opens straight away (not for a draft): the store's name,
+address, phone and TIN, the receipt number (the first 8 characters of the
+order's id), date, who served, the customer, each line, the total, VAT when the
+store charges it inclusive, what was paid, the change, and on a credit sale the
+balance due. From there:
+
+- **Print** -- on the receipt printer set up in Settings → POS Hardware. With
+  "Print after every sale" on, it prints by itself, and with "Open the cash
+  drawer" on, a paid sale kicks open the drawer wired to the printer.
+- **Share** (phone) -- sends the receipt as text, to WhatsApp, SMS or email.
+- **Save PDF** and **Copy** (computer).
+
+Any past sale's receipt can be printed again from the order (section 15):
+**Receipt** in the order's menu on a phone, or the Receipt button on a computer.
+A reprint shows returns as they stand now.

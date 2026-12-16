@@ -26,7 +26,7 @@ batches and prices, and Reports, expenses and clients.
 
 Below it, "Get your store going" and the line "Create an account to set up a
 store, or log in to one you already run or work at." sit over the screen's two
-buttons. A copyright line, "© 2026 Doline POS", closes the screen and is not a
+buttons. A copyright line, "© 2026 Doline Technologies", closes the screen and is not a
 control.
 
 ### Get started -- creating a new account
