@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/icons";
 import { PlatformHint } from "@/components/platform-hint";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { STORE_LINKS, type StorePlatform } from "@/lib/stores";
+import { GooglePlayBadge, MicrosoftStoreBadge } from "@/components/store-badges";
+import type { StorePlatform } from "@/lib/stores";
 
 export const metadata: Metadata = {
   title: "Download",
   description: "Get Doline Store free on Google Play for Android and on the Microsoft Store for Windows.",
 };
 
-const PLATFORMS: { key: StorePlatform; label: string; icon: IconName; needs: string; store: string; cta: string }[] = [
-  { key: "android", label: "Android", icon: "phone", needs: "Phones and tablets", store: "Google Play", cta: "Get it on Google Play" },
-  { key: "windows", label: "Windows", icon: "desktop", needs: "Windows 10 and 11 computers", store: "the Microsoft Store", cta: "Get it from Microsoft" },
+const PLATFORMS: { key: StorePlatform; label: string; icon: IconName; needs: string; store: string }[] = [
+  { key: "android", label: "Android", icon: "phone", needs: "Phones and tablets", store: "Google Play" },
+  { key: "windows", label: "Windows", icon: "desktop", needs: "Windows 10 and 11 computers", store: "the Microsoft Store" },
 ];
 
 export default function DownloadPage() {
@@ -35,7 +37,7 @@ export default function DownloadPage() {
 
         <div className="grid gap-4 md:grid-cols-2">
           {PLATFORMS.map((p) => (
-            <PlatformCard key={p.key} label={p.label} icon={p.icon} needs={p.needs} store={p.store} cta={p.cta} href={STORE_LINKS[p.key]} />
+            <PlatformCard key={p.key} label={p.label} icon={p.icon} needs={p.needs} store={p.store} badge={p.key === "android" ? <GooglePlayBadge height={52} /> : <MicrosoftStoreBadge height={52} />} />
           ))}
         </div>
 
@@ -43,7 +45,7 @@ export default function DownloadPage() {
           <h2 className="m-0 text-[24px] font-extrabold">Installing</h2>
           <ol className="m-0 flex list-decimal flex-col gap-3 pl-6 text-base leading-relaxed">
             <li>
-              Tap <strong>Get it on Google Play</strong> on your Android phone or tablet, or <strong>Get it from Microsoft</strong> on your Windows
+              Tap the <strong>Google Play</strong> badge on your Android phone or tablet, or the <strong>Microsoft Store</strong> badge on your Windows
               computer. You can also search for <strong>Doline Store</strong> in either store.
             </li>
             <li>
@@ -72,7 +74,7 @@ export default function DownloadPage() {
   );
 }
 
-function PlatformCard({ label, icon, needs, store, cta, href }: { label: string; icon: IconName; needs: string; store: string; cta: string; href: string }) {
+function PlatformCard({ label, icon, needs, store, badge }: { label: string; icon: IconName; needs: string; store: string; badge: ReactNode }) {
   return (
     <section className="flex flex-col gap-5 rounded-md bg-surface p-6 sm:p-7">
       <div className="flex items-center gap-4">
@@ -86,9 +88,7 @@ function PlatformCard({ label, icon, needs, store, cta, href }: { label: string;
       </div>
       <p className="m-0 text-[15px] text-ink-2">Free on {store}.</p>
       <div className="mt-auto flex flex-wrap gap-3">
-        <a href={href} target="_blank" rel="noopener" className="btn btn-primary h-[52px] px-6 text-base" style={{ letterSpacing: 1 }}>
-          <Icon name="download" size={20} strokeWidth={2.5} /> {cta}
-        </a>
+        {badge}
       </div>
     </section>
   );

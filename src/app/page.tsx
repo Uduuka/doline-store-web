@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/icons";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { PricingPlans } from "@/components/pricing-plans";
+import { StoreBadges } from "@/components/store-badges";
 import { getPlans, ONLINE_ORDER_FEE_PERCENT, TRIAL_DAYS } from "@/lib/pricing";
 
 // Plans and limits come from the cloud; refresh them hourly.
@@ -46,11 +47,7 @@ export default async function Home() {
               Doline Store rings up sales, tracks every batch on the shelf, keeps your credit book straight and shows what the week earned. It&apos;s free to
               download and use — you only pay for the services listed under Pricing, if you choose them.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/download" className="btn btn-primary h-[52px] px-6 text-base" style={{ letterSpacing: 3 }}>
-                <Icon name="download" size={20} strokeWidth={2.5} /> Download the app
-              </Link>
-            </div>
+            <StoreBadges height={52} />
             <div className="flex flex-wrap gap-x-6 gap-y-4 text-sm text-ink-2">
               <span className="inline-flex items-center gap-2">
                 <span className="text-success"><Icon name="check" size={18} strokeWidth={2.5} /></span>
@@ -272,10 +269,8 @@ export default async function Home() {
           <div className="flex flex-col items-center gap-5 rounded-md bg-surface px-6 py-14 text-center sm:px-10">
             <h2 className="m-0 max-w-[18em] text-[clamp(28px,3.6vw,40px)] leading-tight font-extrabold">Your counter, your stock, your numbers — sorted.</h2>
             <p className="m-0 text-[17px] text-ink-2">Free to download, free to use. Set up your store today.</p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/download" className="btn btn-primary h-[52px] px-7 text-base" style={{ letterSpacing: 3 }}>
-                <Icon name="download" size={20} strokeWidth={2.5} /> Download free
-              </Link>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <StoreBadges height={52} className="justify-center" />
               <a href="https://wa.me/256777921033" className="btn btn-tonal h-[52px] px-7 text-base" style={{ letterSpacing: 3 }}>
                 Talk to us on WhatsApp
               </a>
