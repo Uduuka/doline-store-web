@@ -14,7 +14,7 @@ log (Free).
 
 ### What is where
 
-- **Store** -- Store Details `[Admin only]`: name, category, address and other
+- **Store** -- Store Details `[Admin only]`: name, type, address and other
   store info. Working hours: when the shop is open.
 - **Operations** -- Notifications, Inventory, Reports & Analytics, Payments &
   Tenders, Shipping & Deliveries, Taxation.
@@ -27,13 +27,13 @@ log (Free).
 
 ![The end of Settings: the Device section, the version Doline Store 1.7.1 (10701), and Check for updates](https://downloads.dolinesystems.com/manual/20-settings-device.png)
 
-At the very end of the list, "Doline Store 1.7.1 (10701)" is the version on this
+At the very end of the list, "Doline Store 1.9.0 (10900)" is the version on this
 device -- the thing to quote to support, and the way to check a phone has
 updated (section 23). On a computer it is at the foot of the section list.
 
-**Check for updates**, under the version, asks Doline now. It answers "This is
-the latest version." or "Doline Store 1.7.2 is available" with "Update on Google
-Play" (or "Download update" for a copy installed from Doline's own download).
+**Check for updates**, under the version, asks now. On a phone it asks Google
+Play, and answers "This is the latest version." or "Doline Store 1.8.5 is out."
+with **Update on Google Play**. On a computer it answers with **Download update**.
 Updating keeps the store's data as it is; anything not yet synced stays on the
 device and syncs once it has updated. A version too old to sync any more is
 stopped with "Update Doline Store to continue" until it is updated.
@@ -67,10 +67,21 @@ of them.
 ### Store Details `[Admin only]`
 
 Headed "Edit store", the same form as creating one (section 7): STORE FRONT
-IMAGE, CATEGORY, NAME, SLUG, DESCRIPTION, ADDRESS, then Save. An incomplete form
+IMAGE, TYPE (Shop, Pharmacy, Hardware or General merchandise), NAME, SLUG,
+DESCRIPTION, ADDRESS, then Save. An incomplete form
 is refused with "Fill out all required fields". The name and cover image reach
 the marketplace, so this is the shop's public face as well as its label on the
 dashboard.
+
+**Store location** puts the store on the map: "Riders collect from this spot,
+and DolineMarket shows your store here." Until it is set it reads "Not on the map
+yet." **Put on the map** (or **Move the pin**) opens a map: drag it until the pin
+is on the store's door ("Drag the map until the pin is on the store's door."),
+or search a place, or paste coordinates or a Google Maps link, or tap **Use where
+I am now** while standing in the shop. **Use this spot** saves it. Only the
+store's owner can move it, and a store just created has to sync first ("Save the
+store first: it can go on the map once it has synced."). Doline Rider needs this
+pin to send a rider (section 15).
 
 **Show on DolineMarket** puts the store on DolineMarket, or takes it off, at
 once. It takes a paid plan; the line under the switch says whether the store is
@@ -82,9 +93,14 @@ Headed "Working hours": an Opening time and Closing time per day, each set from
 a time picker, with days markable as closed. These are published so buyers can
 see when you are open; the app itself does not lock the till outside them.
 
+Every day of the week is listed, Monday first, on every device. (Older versions could show,
+on a second device, only the days someone had changed; opening Working hours now
+adds any missing day and shares it.)
+
 ### Notifications
 
-Headed "Alerts & Notifications". Toggles for New marketplace orders, Stock (out,
+Headed "Alerts & Notifications". Toggles for New marketplace orders (which also covers a buyer asking for
+delivery and a buyer's rider coming), Stock (out,
 low or expiring) and Reviews and ratings; and a Pop-ups mode of "Everything",
 "Urgent only" (marketplace orders and stuck changes) or "Off". Shared by every
 device on the store.
@@ -165,6 +181,10 @@ Under "Delivery zone Pricing", each zone reads as a distance and a price -- "Up
 to 5 km", "UGX 3,000" -- with "Add delivery zone", "Edit delivery zone" and
 "Delete delivery zone".
 
+With delivery on and no zones at all, the store delivers anywhere and the fee is
+agreed with each buyer: the order reads "Delivery fee: Agree with the buyer"
+(section 15). Add zones to have the fee worked out for the buyer instead.
+
 These are published to the marketplace, where they are what a buyer is actually
 charged. Of everything in Settings, this and the payment methods are the parts
 most worth keeping accurate, because a customer sees them.
@@ -183,21 +203,42 @@ evidence otherwise.
 
 ### POS Hardware
 
-Headed "POS Hardware devices", in four groups -- Receipt Printers, Barcode
-Scanners, Cash Drawers and Weighing Scales -- each with "Add device" (one field,
-Device name) and, per device, Activate, Deactivate and Remove.
+Headed "POS Hardware devices". Everything here is saved on this device only --
+not synced -- so each till in a shop sets up its own printer.
 
-Devices you add here are saved on this device and survive closing the app, but
-they are **local to this till only** -- they are not synced, so a second counter
-in the same shop has its own separate list. Adding the shop's printer on one
-device does not add it on the other.
+**Receipt printer.** "+ Add" (phone) or "Choose printer" (computer) lists the
+printers this device can reach. Any ESC/POS receipt printer works (Epson,
+Xprinter, Gprinter and the common unbranded 58 mm and 80 mm ones):
 
-What the list does not do is connect to anything. **Doline does not talk to
-printers, scanners, drawers or scales at all**, so a device recorded here, active
-or not, changes nothing about how the app behaves. Sales are not printed as
-receipts, and the POS scanner uses the phone's own camera rather than any scanner
-named here. Treat this as a note of what hardware the till is meant to have, not
-as a working integration.
+- **Phone, Bluetooth** -- pair the printer in the phone's own Bluetooth settings
+  first (the PIN is often 0000 or 1234); only paired devices are listed. Android
+  12 and later asks once to allow "Nearby devices".
+- **Phone, USB** -- plug it in with an OTG cable; Android asks once to let
+  Doline use it.
+- **Computer, Installed printer** -- a printer in the computer's printer
+  settings, which is how a USB receipt printer usually arrives. Install it with
+  its own driver, or as "Generic / Text Only".
+- **Computer, Serial / COM port** -- for a Bluetooth printer on Windows: pair it,
+  then add an Outgoing port under Bluetooth settings → More Bluetooth options →
+  COM Ports, and choose that COM port here. On a Mac a paired printer shows as
+  /dev/cu.….
+
+Once chosen: **Test** prints a short page (if its line of digits fits on one
+line, the paper width is right), **Paper** switches between 58 mm (32
+characters) and 80 mm (48), and Remove forgets the printer.
+
+**Receipts** -- for this store on this device: Print after every sale, Open the
+cash drawer (a drawer plugged into the receipt printer, on a paid sale), Copies
+(1 to 3), and the Phone, TIN and Message at the bottom printed on the receipt.
+The store's name and address come from its profile.
+
+**Barcode scanners** need no setup: a USB or paired Bluetooth scanner works on
+New Sale as soon as it is connected (section 10).
+
+**Cash drawers, Weighing scales** and a list of scanners remain as before: "Add
+device" (one field, Device name) and, per device, Activate, Deactivate and
+Remove. These are a note of what the till has; Doline does not talk to scales,
+and opens a drawer only through the receipt printer.
 
 ### Message storage
 

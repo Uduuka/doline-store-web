@@ -29,6 +29,11 @@ it, and "(you)" beside your own name; "Unnamed staff" where no name was entered.
 Tapping a row opens "Edit staff"; the bin icon on a row deletes that staff
 member, after asking. The round "Add staff" button at the bottom right adds one.
 
+Staff belong to a store. The list shows this store's staff and the account's
+admin, and a staff member can unlock and sell only at their own store's tills,
+on any device that holds that store. Someone added at one branch does not appear
+at another. To have a person work at a second store, add them there too.
+
 ### Adding or editing a staff member
 
 ![Edit staff: Full names, Username, Role, Pass key, Admin access and Permissions](https://downloads.dolinesystems.com/manual/21-staff-form.png)
