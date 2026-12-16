@@ -73,22 +73,9 @@ export default async function WhatsNewPage({ searchParams }: { searchParams: Pro
               )}
 
               <div className="flex flex-wrap gap-3 border-t border-surface-variant pt-6">
-                {isLatest ? (
-                  <Link href="/download" className="btn btn-primary">
-                    <Icon name="download" size={18} strokeWidth={2.5} /> Download {version}
-                  </Link>
-                ) : (
-                  <>
-                    <Link href="/download" className="btn btn-primary">
-                      <Icon name="download" size={18} strokeWidth={2.5} /> Get the latest, {latest}
-                    </Link>
-                    {builds.map((b) => (
-                      <a key={b.platform} href={b.downloadUrl} download className="btn btn-tonal">
-                        {version} for {PLATFORM_LABELS[b.platform] ?? b.platform}
-                      </a>
-                    ))}
-                  </>
-                )}
+                <Link href="/download" className="btn btn-primary">
+                  <Icon name="download" size={18} strokeWidth={2.5} /> {isLatest ? "Get the app" : `Get the latest, ${latest}`}
+                </Link>
               </div>
             </section>
           </>
