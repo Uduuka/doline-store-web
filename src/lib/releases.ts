@@ -16,7 +16,6 @@ export type Release = {
   version: string;
   versionCode: number;
   publishedAt: string;
-  downloadUrl: string;
   notes: string[];
 };
 
@@ -34,7 +33,7 @@ function splitNotes(notes: string | null): string[] {
 export async function getReleases(): Promise<Release[]> {
   const { data, error } = await publicClient()
     .from("app_releases")
-    .select("platform, version, version_code, published_at, download_url, notes")
+    .select("platform, version, version_code, published_at, notes")
     .eq("app", APP)
     .order("version_code", { ascending: false })
     .order("published_at", { ascending: false });
@@ -44,7 +43,6 @@ export async function getReleases(): Promise<Release[]> {
     version: r.version,
     versionCode: r.version_code,
     publishedAt: r.published_at,
-    downloadUrl: r.download_url,
     notes: splitNotes(r.notes),
   }));
 }

@@ -22,14 +22,15 @@ const subscribe = () => () => {};
  * A line under the download page's heading that speaks to the device it's read on. The server
  * can't see the device, so nothing shows until the page has loaded.
  */
-export function PlatformHint({ available }: { available: string[] }) {
+export function PlatformHint() {
   const os = useSyncExternalStore<Os | null>(subscribe, detect, () => null);
   if (!os) return null;
 
   let text: string;
-  if (available.includes(os)) text = `You're on ${os === "android" ? "an Android device" : "Windows"} — your download is below.`;
-  else if (os === "ios") text = "Doline Store isn't on iPhone or iPad yet. Open this page on an Android phone or tablet to install it.";
-  else text = "Doline Store runs on Android phones and tablets. Open this page on one to install it, or download the file here and copy it over.";
+  if (os === "android") text = "You're on an Android device — get Doline Store from Google Play below.";
+  else if (os === "windows") text = "You're on Windows — get Doline Store from the Microsoft Store below.";
+  else if (os === "ios") text = "Doline Store isn't on iPhone or iPad yet. Get it on an Android phone or tablet from Google Play.";
+  else text = "Doline Store runs on Android phones and tablets (Google Play) and Windows computers (Microsoft Store).";
 
   return <p className="m-0 rounded-sm bg-primary-container px-4 py-3 text-[15px] font-semibold text-on-primary-container">{text}</p>;
 }
