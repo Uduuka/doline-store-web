@@ -14,12 +14,19 @@ Three controls sit in the top bar, beside "New Sale".
 - **Search items** -- opens "Search or scan an item". It matches on barcode,
   item name, description and category at once, so a partial name or a category
   word both work. The scanner is in the same place: it opens the camera to read a
-  barcode. The first use asks for camera permission; if it was refused, grant it
-  in the device's own app settings. A code it cannot place shows "Scan error!" --
-  "No stock item matched UPC: …".
+  barcode (UPC and EAN, the codes on packaged goods, and Code 128 and Code 39).
+  The first use asks for camera permission; if it was refused, grant it in the
+  device's own app settings. A code it cannot place shows "Scan error!" -- "No
+  stock item has the barcode …".
 - **Filters** -- opens a sheet with two filters, and shows a count while any is
   on.
 - **Cart** -- the cart icon, with a badge counting the lines in it.
+
+A **barcode scanner** -- a USB one on an OTG cable, or a Bluetooth one paired
+with the phone -- needs no setup: scan an item while New Sale is open and it
+opens as if tapped. The same works on a computer, where a fixed-price item goes
+straight into the cart. The code is matched to the item's UPC, then its SKU; a
+UPC read as a 13-digit EAN (a 0 in front) still matches.
 
 The filter sheet offers **In stock only** ("Hide items with nothing left to
 sell") and a **Category** chip per category actually present in this shop's
@@ -57,7 +64,8 @@ instead of a form. Only batches that have both a price and a non-zero quantity
 are offered for sale, and the prices shown come from the newest such batch.
 
 What the form looks like depends on how the item is priced. There are five
-schemes, set when the item was created:
+schemes, set when the item was created. New items are Unit or Range (section
+13); Fixed, Recurring and Menu are on items saved before, and still sell:
 
 - **Fixed** -- a flat price each. Just a quantity, with minus and plus buttons
   either side of it.

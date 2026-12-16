@@ -30,9 +30,22 @@ message and its time, and a count of unread messages. Tapping a row opens it. On
 a tablet the conversation opens beside the list ("Pick a conversation -- It opens
 here, beside the list.").
 
+A buyer's chat (an order or a DolineMarket buyer) shows once it has a message
+in it. One opened from either side and left without a word isn't listed.
+
+New messages arrive on their own while the app is open. If the live connection
+drops, the app reconnects by itself within about a minute, and checks for new
+messages every minute until it has.
+
 The team chat is always there once the till has been online. Empty, the Inbox
 says "Say hello in the team chat, or start a message with anyone at this store."
 and Unread with nothing new says "Nothing new since you last looked."
+
+**Delete chat.** Long-press a conversation (on a computer, right-click it or
+use its ⋯ menu) and choose Delete chat. Its messages and media are deleted from
+this device, and it leaves the Inbox until a new message arrives in it. Only
+this device changes: the cloud and everyone else in the conversation keep it.
+A chat with a message still waiting to be sent stays in the Inbox.
 
 **New message** (the + at the top right) lists everyone else at the store to
 start a direct message with. "Nobody else here yet. Add staff in Settings >

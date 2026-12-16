@@ -75,8 +75,9 @@ the buyer has paid nothing and nothing has been handed over yet.
 
 A shipping order is finished with **Deliver order** once the customer has it.
 
-**Message the buyer.** A marketplace order has a chat icon, "Message the
-buyer", in the top bar. It opens this order's conversation with the buyer in
+**Message the buyer.** A marketplace order has a **Message the buyer** card
+("Their conversation about this order, in Messages") under its status on a
+phone, and a Message the buyer button on a computer. It opens this order's conversation with the buyer in
 the Inbox (section 25), made the first time it is opened. It shows for the owner
 and for staff with the "Message clients" permission (section 21), on a plan with
 messaging. When it cannot open the conversation it says why: "This order's
@@ -84,6 +85,68 @@ messages were cleared a day after it was settled.", "This order has no
 DolineMarket buyer to message.", "Messaging isn't on this store's plan.", "You
 need the Message clients permission.", or "You're offline. Try again when this
 till is online."
+
+**The buyer asks for delivery.** A buyer who placed a pick-up order can ask for
+it to be delivered instead, while it is still waiting or ready. The order then
+becomes a delivery order with the delivery fee your zones give for that address,
+and a notification says so: "A buyer asked for delivery" -- the order number,
+the area, and the fee. It shows as **Delivery requested** in Notifications, and
+tapping it opens the order. A store that doesn't deliver, or an address beyond
+its furthest zone, is refused in DolineMarket, so a request never reaches you
+that you can't meet.
+
+**Delivery fee: Agree with the buyer.** A store that delivers but has set no
+delivery zones (Settings > Shipping & Deliveries, section 20) delivers anywhere,
+and the fee is not worked out for the buyer. The order's Delivery fee line then
+reads **Agree with the buyer**, and the request says "agree the delivery fee with
+them". Settle it in Messages; the buyer's total in the app does not include it.
+
+### Delivery by Doline Rider
+
+Doline Rider is Doline's own boda and tuktuk riders, in Greater Kampala for now.
+A marketplace order the buyer wants delivered has a **Delivery rider** card under
+its status: "Doline Rider sends a boda or tuktuk to take this order to the buyer
+at a fixed price. You pay the rider when they collect it." Choose **Boda boda**
+or **Tuktuk** and tap **Find a rider**. The order needs the buyer's address on
+the map, and the store needs to be on the map too (Settings > Store details,
+section 20): without the pin it says "Put your store on the map first, so the
+rider knows where to collect it." and offers **Put the store on the map** right
+there.
+
+The card then follows the trip as it happens, with a pill reading "Finding" or
+"On the way":
+
+- **"Finding a rider…"** -- offered to the free riders near the store.
+- **"A rider is coming to the store"**, then **"The rider is at the store"** --
+  with the rider's name, vehicle and phone, and the price line, for example
+  "Boda boda · UGX 6,500 · you pay the rider".
+- **Pickup code** -- "Tell the rider this code when they collect the order. They
+  type it in to confirm the pickup." It shows from the moment a rider takes the
+  trip until they collect it. Don't hand the order to anyone who can't take this
+  code from you.
+- **Buyer's code** -- the code the buyer gives the rider at the door; the buyer
+  sees it in DolineMarket. It is here so you can pass it on if asked.
+- **"On the way to the buyer"** once collected, and "Delivered by <name>." when
+  the buyer has it. A delivered order is completed, and the card no longer offers
+  a rider.
+
+**Cancel rider** asks first ("Cancel this rider?") and works until the rider has
+collected the order. If nobody takes the trip, the card says "No rider was free
+to take it." and offers **Find another rider**; so it does after a cancel.
+
+**When the buyer sends the rider.** A buyer can also send a Doline rider for
+their own order, usually one they were going to collect. A notification, **Rider
+coming**, says "The buyer is sending a rider" with "give the rider pickup code
+…", and opens the order. The order's card is then titled **Buyer's rider**: "The
+buyer's rider is coming to the store", the rider and vehicle, the **Pickup code**,
+and "the buyer pays the rider". Only the buyer can cancel it. Give the order to
+the rider who tells you that code.
+
+Messages about the rider: "Only an online order with a delivery address on the
+map can go with a rider.", "A rider is already on this order.", "This order is
+closed.", "The rider has already collected the order." (too late to cancel),
+"Doline Rider works inside Greater Kampala for now.", and "You're offline. Try
+again when this till is online."
 
 ### The order menu
 
