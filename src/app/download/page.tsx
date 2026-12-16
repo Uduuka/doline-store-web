@@ -3,25 +3,19 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/icons";
 import { PlatformHint } from "@/components/platform-hint";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { formatDate, getReleases, latestByPlatform, type Release } from "@/lib/releases";
-
-// New releases appear once published in the cloud; check every ten minutes.
-export const revalidate = 600;
+import { STORE_LINKS, type StorePlatform } from "@/lib/stores";
 
 export const metadata: Metadata = {
   title: "Download",
-  description: "Download Doline Store for Android. Free to download and use.",
+  description: "Get Doline Store free on Google Play for Android and on the Microsoft Store for Windows.",
 };
 
-const PLATFORMS: { key: string; label: string; icon: IconName; needs: string; soon: string }[] = [
-  { key: "android", label: "Android", icon: "phone", needs: "Phones and tablets", soon: "Coming soon" },
-  { key: "windows", label: "Windows", icon: "desktop", needs: "Windows 10 and 11 computers", soon: "Coming soon" },
+const PLATFORMS: { key: StorePlatform; label: string; icon: IconName; needs: string; store: string; cta: string }[] = [
+  { key: "android", label: "Android", icon: "phone", needs: "Phones and tablets", store: "Google Play", cta: "Get it on Google Play" },
+  { key: "windows", label: "Windows", icon: "desktop", needs: "Windows 10 and 11 computers", store: "the Microsoft Store", cta: "Get it from Microsoft" },
 ];
 
-export default async function DownloadPage() {
-  const releases = await getReleases();
-  const latest = latestByPlatform(releases);
-
+export default function DownloadPage() {
   return (
     <div className="min-h-screen bg-ground">
       <SiteHeader />
@@ -36,38 +30,37 @@ export default async function DownloadPage() {
             </Link>
             , and only if you choose them.
           </p>
-          <PlatformHint available={PLATFORMS.filter((p) => latest[p.key]).map((p) => p.key)} />
+          <PlatformHint />
         </header>
 
         <div className="grid gap-4 md:grid-cols-2">
           {PLATFORMS.map((p) => (
-            <PlatformCard key={p.key} label={p.label} icon={p.icon} needs={p.needs} soon={p.soon} release={latest[p.key]} />
+            <PlatformCard key={p.key} label={p.label} icon={p.icon} needs={p.needs} store={p.store} cta={p.cta} href={STORE_LINKS[p.key]} />
           ))}
         </div>
 
-        {latest.android && (
-          <section className="flex flex-col gap-4 rounded-md bg-surface p-6 sm:p-8">
-            <h2 className="m-0 text-[24px] font-extrabold">Installing on Android</h2>
-            <ol className="m-0 flex list-decimal flex-col gap-3 pl-6 text-base leading-relaxed">
-              <li>On your Android phone or tablet, open this page and tap <strong>Download for Android</strong>.</li>
-              <li>
-                Open the downloaded file. If Android asks, allow your browser to <strong>install unknown apps</strong> — the app comes straight from us
-                rather than from the Play Store.
-              </li>
-              <li>Tap <strong>Install</strong>, then open Doline Store and create your account or sign in.</li>
-            </ol>
-            <p className="m-0 text-[15px] leading-relaxed text-ink-2">
-              Already installed? The app tells you when there&apos;s a new version, and you can check yourself in Settings. New to the app? The{" "}
-              <Link href="/docs" className="font-bold text-primary">
-                user manual
-              </Link>{" "}
-              walks through every screen.
-            </p>
-          </section>
-        )}
+        <section className="flex flex-col gap-4 rounded-md bg-surface p-6 sm:p-8">
+          <h2 className="m-0 text-[24px] font-extrabold">Installing</h2>
+          <ol className="m-0 flex list-decimal flex-col gap-3 pl-6 text-base leading-relaxed">
+            <li>
+              Tap <strong>Get it on Google Play</strong> on your Android phone or tablet, or <strong>Get it from Microsoft</strong> on your Windows
+              computer. You can also search for <strong>Doline Store</strong> in either store.
+            </li>
+            <li>
+              Tap <strong>Install</strong> (or <strong>Get</strong>), then open Doline Store and create your account or sign in.
+            </li>
+          </ol>
+          <p className="m-0 text-[15px] leading-relaxed text-ink-2">
+            The store keeps the app up to date for you. New to the app? The{" "}
+            <Link href="/docs" className="font-bold text-primary">
+              user manual
+            </Link>{" "}
+            walks through every screen.
+          </p>
+        </section>
 
         <p className="m-0 text-[15px] text-ink-2">
-          Looking for an earlier version, or what changed?{" "}
+          Want to know what changed?{" "}
           <Link href="/whats-new" className="font-bold text-primary">
             See what&apos;s new
           </Link>
@@ -79,7 +72,7 @@ export default async function DownloadPage() {
   );
 }
 
-function PlatformCard({ label, icon, needs, soon, release }: { label: string; icon: IconName; needs: string; soon: string; release?: Release }) {
+function PlatformCard({ label, icon, needs, store, cta, href }: { label: string; icon: IconName; needs: string; store: string; cta: string; href: string }) {
   return (
     <section className="flex flex-col gap-5 rounded-md bg-surface p-6 sm:p-7">
       <div className="flex items-center gap-4">
@@ -91,26 +84,12 @@ function PlatformCard({ label, icon, needs, soon, release }: { label: string; ic
           <span className="text-[14px] text-ink-2">{needs}</span>
         </div>
       </div>
-      {release ? (
-        <>
-          <p className="m-0 text-[15px] text-ink-2">
-            Version <strong className="text-ink">{release.version}</strong> · released {formatDate(release.publishedAt)}
-          </p>
-          <div className="mt-auto flex flex-wrap gap-3">
-            <a href={release.downloadUrl} download className="btn btn-primary h-[52px] px-6 text-base" style={{ letterSpacing: 1 }}>
-              <Icon name="download" size={20} strokeWidth={2.5} /> Download for {label}
-            </a>
-            <Link href={`/whats-new?v=${encodeURIComponent(release.version)}`} className="btn btn-tonal h-[52px]">
-              What&apos;s new
-            </Link>
-          </div>
-        </>
-      ) : (
-        <>
-          <p className="m-0 text-[15px] text-ink-2">Not available yet. We&apos;ll put it here as soon as it&apos;s ready.</p>
-          <span className="btn btn-tonal mt-auto h-[52px] cursor-default self-start opacity-70">{soon}</span>
-        </>
-      )}
+      <p className="m-0 text-[15px] text-ink-2">Free on {store}.</p>
+      <div className="mt-auto flex flex-wrap gap-3">
+        <a href={href} target="_blank" rel="noopener" className="btn btn-primary h-[52px] px-6 text-base" style={{ letterSpacing: 1 }}>
+          <Icon name="download" size={20} strokeWidth={2.5} /> {cta}
+        </a>
+      </div>
     </section>
   );
 }
