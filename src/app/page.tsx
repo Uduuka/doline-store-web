@@ -226,20 +226,17 @@ export default async function Home() {
 
         {/* PRICING */}
         <section id="pricing" className="bg-surface">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 py-24">
-            <div className="flex max-w-[640px] flex-col gap-3">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-6 py-24">
+            <div className="flex flex-col gap-3">
               <span className="eyebrow">PRICING</span>
               <h2 className="m-0 text-[clamp(28px,3.6vw,40px)] leading-tight font-extrabold">Free to use. Pay only for what you add.</h2>
-              <p className="m-0 text-[17px] leading-relaxed text-ink-2">
-                Every new shop gets {TRIAL_DAYS} days of Business free, then stays on Free unless you pick a plan.
-              </p>
             </div>
             {plans.length ? (
               <PricingPlans plans={plans} trialDays={TRIAL_DAYS} />
             ) : (
               <p className="m-0 text-ink-2">Plans couldn&apos;t be loaded just now. Please refresh in a moment.</p>
             )}
-            <p className="m-0 text-sm leading-relaxed text-ink-2">
+            <p className="m-0 mt-4 text-sm leading-relaxed text-ink-2">
               Online orders through DolineMarket carry a {ONLINE_ORDER_FEE_PERCENT}% service fee.
             </p>
           </div>
