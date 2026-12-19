@@ -25,8 +25,8 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
           <Link href="/docs" className="btn hidden text-primary sm:inline-flex md:hidden">
             Manual
           </Link>
-          <Link href="/download" className="btn btn-primary">
-            <Icon name="download" size={18} strokeWidth={2.5} /> Download
+          <Link href="/download" aria-label="Download" className="btn btn-primary max-sm:w-[46px] max-sm:px-0">
+            <Icon name="download" size={18} strokeWidth={2.5} /> <span className="max-sm:hidden">Download</span>
           </Link>
         </div>
       </nav>
