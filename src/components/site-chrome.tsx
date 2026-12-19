@@ -1,33 +1,33 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { Logo } from "@/components/logo";
+import { MobileMenu } from "@/components/mobile-menu";
 
 /** The public site's header, shared by every page. */
 export function SiteHeader({ home = false }: { home?: boolean }) {
   const anchor = (id: string) => (home ? `#${id}` : `/#${id}`);
+  const links: [string, string][] = [
+    [anchor("features"), "Features"],
+    [anchor("pricing"), "Pricing"],
+    ["/docs", "User manual"],
+    ["/whats-new", "What's new"],
+  ];
   return (
     <header className="sticky top-0 z-20 bg-ground shadow-appbar">
       <nav aria-label="Main" className="mx-auto flex min-h-[72px] max-w-[1200px] items-center gap-6 px-6 py-3">
         <Logo />
         <div className="ml-4 hidden gap-2 md:flex">
-          {[
-            [anchor("features"), "Features"],
-            [anchor("pricing"), "Pricing"],
-            ["/docs", "User manual"],
-            ["/whats-new", "What's new"],
-          ].map(([href, label]) => (
-            <Link key={label} href={href!} className="p-3 text-[15px] font-semibold text-ink no-underline hover:text-primary">
+          {links.map(([href, label]) => (
+            <Link key={label} href={href} className="p-3 text-[15px] font-semibold text-ink no-underline hover:text-primary">
               {label}
             </Link>
           ))}
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <Link href="/docs" className="btn hidden text-primary sm:inline-flex md:hidden">
-            Manual
+          <Link href="/download" className="btn btn-primary max-sm:hidden">
+            <Icon name="download" size={18} strokeWidth={2.5} /> Download
           </Link>
-          <Link href="/download" aria-label="Download" className="btn btn-primary max-sm:w-[46px] max-sm:px-0">
-            <Icon name="download" size={18} strokeWidth={2.5} /> <span className="max-sm:hidden">Download</span>
-          </Link>
+          <MobileMenu links={links} />
         </div>
       </nav>
     </header>
