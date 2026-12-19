@@ -231,9 +231,7 @@ export default async function Home() {
               <span className="eyebrow">PRICING</span>
               <h2 className="m-0 text-[clamp(28px,3.6vw,40px)] leading-tight font-extrabold">Free to use. Pay only for what you add.</h2>
               <p className="m-0 text-[17px] leading-relaxed text-ink-2">
-                <strong className="text-ink">Doline Store is free.</strong> Downloading it and running your shop on the Free plan costs nothing, for as long as
-                you like. You only pay for the paid services listed below, and only if you choose them. Every new shop gets {TRIAL_DAYS} days of Business free
-                to try them; afterwards it stays on Free unless you pick a plan, and your data is never deleted when you change.
+                Every new shop gets {TRIAL_DAYS} days of Business free, then stays on Free unless you pick a plan.
               </p>
             </div>
             {plans.length ? (
@@ -242,7 +240,7 @@ export default async function Home() {
               <p className="m-0 text-ink-2">Plans couldn&apos;t be loaded just now. Please refresh in a moment.</p>
             )}
             <p className="m-0 text-sm leading-relaxed text-ink-2">
-              Prices in Ugandan shillings. A year costs ten months. Orders placed online through DolineMarket carry a {ONLINE_ORDER_FEE_PERCENT}% service fee.
+              Online orders through DolineMarket carry a {ONLINE_ORDER_FEE_PERCENT}% service fee.
             </p>
           </div>
         </section>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/icons";
-import type { Plan } from "@/lib/pricing";
+import type { Feature, Plan } from "@/lib/pricing";
 
 const fmt = (n: number, c: string) => `${c} ${Math.round(n).toLocaleString("en-US")}`;
 
@@ -36,7 +36,7 @@ export function PricingPlans({ plans, trialDays }: { plans: Plan[]; trialDays: n
           const featured = p.code === "business";
           const price = p.monthly === 0 ? 0 : yearly ? p.yearly : p.monthly;
           const per = p.monthly === 0 ? "Forever" : yearly ? "Per year" : "Per month";
-          const note = p.monthly === 0 ? null : yearly ? `Saves ${fmt(p.monthly * 2, p.currency)} a year` : `or ${fmt(p.yearly, p.currency)} a year`;
+          const note = p.monthly === 0 ? null : yearly ? `Saves ${fmt(p.monthly * 2, p.currency)}` : null;
           return (
             <div
               key={p.code}
@@ -62,16 +62,20 @@ export function PricingPlans({ plans, trialDays }: { plans: Plan[]; trialDays: n
                 </div>
                 {note && <span className={`text-[13px] ${featured ? "text-primary-container" : "text-ink-2"}`}>{note}</span>}
               </div>
-              <ul className="m-0 flex flex-grow list-none flex-col gap-2.5 p-0 text-sm leading-normal">
-                {p.features.map((f) => (
-                  <li key={f.text} className={`flex items-start gap-2.5 ${f.included ? "" : featured ? "text-primary-container" : "text-ink-2"}`}>
-                    <span className={`mt-0.5 ${f.included ? (featured ? "text-white" : "text-primary") : featured ? "text-inverse-primary" : "text-outline"}`}>
-                      <Icon name={f.included ? "check" : "dash"} size={18} strokeWidth={2.5} />
-                    </span>
-                    <span>{f.text}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="flex flex-grow flex-col gap-4">
+                <FeatureList items={p.highlights} featured={featured} />
+                <details className="group">
+                  <summary
+                    className={`flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 text-sm font-bold [&::-webkit-details-marker]:hidden ${featured ? "text-white" : "text-primary"}`}
+                  >
+                    More features
+                    <Icon name="chevronDown" size={18} strokeWidth={2.5} className="transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className="pt-1.5">
+                    <FeatureList items={p.more} featured={featured} />
+                  </div>
+                </details>
+              </div>
               <Link
                 href="/download"
                 className="btn btn-default w-full"
@@ -84,5 +88,20 @@ export function PricingPlans({ plans, trialDays }: { plans: Plan[]; trialDays: n
         })}
       </div>
     </div>
+  );
+}
+
+function FeatureList({ items, featured }: { items: Feature[]; featured: boolean }) {
+  return (
+    <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-sm leading-normal">
+      {items.map((f) => (
+        <li key={f.text} className={`flex items-start gap-2.5 ${f.included ? "" : featured ? "text-primary-container" : "text-ink-2"}`}>
+          <span className={`mt-0.5 ${f.included ? (featured ? "text-white" : "text-primary") : featured ? "text-inverse-primary" : "text-outline"}`}>
+            <Icon name={f.included ? "check" : "dash"} size={18} strokeWidth={2.5} />
+          </span>
+          <span>{f.text}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
