@@ -9,26 +9,30 @@ const fmt = (n: number, c: string) => `${c} ${Math.round(n).toLocaleString("en-U
 
 const CTA: Record<string, string> = { free: "Download free", business: "Try it free" };
 
+/** The plan cards, under a row with the trial note and the billing switch. */
 export function PricingPlans({ plans, trialDays }: { plans: Plan[]; trialDays: number }) {
   const [yearly, setYearly] = useState(false);
 
   return (
     <div className="flex flex-col gap-8">
-      <div role="group" aria-label="Billing period" className="flex w-fit gap-1 rounded-sm bg-ground p-1">
-        {[
-          { label: "Monthly", on: !yearly, set: false },
-          { label: "Yearly · 2 months free", on: yearly, set: true },
-        ].map((b) => (
-          <button
-            key={b.label}
-            type="button"
-            aria-pressed={b.on}
-            onClick={() => setYearly(b.set)}
-            className={`h-11 rounded-sm px-[18px] text-sm font-bold ${b.on ? "bg-primary text-white" : "text-ink"}`}
-          >
-            {b.label}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-6 lg:flex-nowrap">
+        <p className="m-0 text-[17px] leading-relaxed text-ink-2">Every new shop gets {trialDays} days of Business free, then stays on Free unless you pick a plan.</p>
+        <div role="group" aria-label="Billing period" className="flex w-fit flex-none gap-1 rounded-sm bg-ground p-1">
+          {[
+            { label: "Monthly", on: !yearly, set: false },
+            { label: "Yearly · 2 months free", on: yearly, set: true },
+          ].map((b) => (
+            <button
+              key={b.label}
+              type="button"
+              aria-pressed={b.on}
+              onClick={() => setYearly(b.set)}
+              className={`h-11 rounded-sm px-[18px] text-sm font-bold ${b.on ? "bg-primary text-white" : "text-ink"}`}
+            >
+              {b.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="flex flex-wrap items-stretch gap-4">
