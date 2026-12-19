@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Contact, LegalPage, LegalTable, Section } from "@/components/legal";
 
 // The Doline Store Privacy Policy, as published at
-// https://www.dolinesystems.com/products/doline-store/privacy (effective 25 October 2026).
+// https://www.dolinesystems.com/products/doline-store/privacy (effective 19 December 2026).
 // Keep the two in step: update both when the policy changes.
 
 export const metadata: Metadata = {
@@ -22,13 +22,13 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       intro="This policy explains what personal data Doline Store collects, why, who it goes to, and the choices you have."
-      effective={{ label: "25 October 2026", iso: "2026-10-25" }}
+      effective={{ label: "19 December 2026", iso: "2026-12-19" }}
       other={{ href: "/terms", label: "Terms of Service" }}
     >
       <Section title="1. Who we are and what this covers">
         <p>
           Doline Store is made by Doline Technologies Limited of Kampala, Uganda (&quot;we&quot;, &quot;us&quot;). This policy covers the Doline Store app on Android and
-          Windows, the cloud service it syncs with, and Lilli, its built-in assistant. DolineMarket, our app for shoppers, has its own privacy policy.
+          Windows, the cloud service it syncs with, and Lilli, its built-in assistant. It also covers visits to the Doline Store website, store.dolinesystems.com. DolineMarket, our app for shoppers, has its own privacy policy.
         </p>
         <p>
           Using Doline Store is also governed by our <Link href="/terms">Terms of Service</Link>.
@@ -91,8 +91,11 @@ export default function PrivacyPage() {
         />
         <p>
           <strong>We do not collect</strong> bank card or mobile-money credentials (the app records payments but does not process them), your phone&apos;s
-          contacts, your device&apos;s location, advertising identifiers, or usage analytics. Camera images used to scan barcodes are processed on the device and
+          contacts, your device&apos;s location, advertising identifiers, or analytics on how you use the app. Camera images used to scan barcodes are processed on the device and
           not uploaded.
+        </p>
+        <p>
+          <strong>Our website.</strong> On store.dolinesystems.com we count visits with <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a>, to see which pages are useful. It records the page, the link that brought you there, the time, your approximate location (country, region and city), and your browser, operating system and type of device. It sets no cookies, we see only totals, and we do not use it to identify you. Visits are told apart by a code worked out from the web request, and each visitor session is discarded after 24 hours.
         </p>
       </Section>
 
