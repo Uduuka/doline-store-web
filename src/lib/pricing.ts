@@ -35,38 +35,47 @@ export type Plan = {
   yearly: number;
   currency: string;
   extraStore: number | null;
-  features: { text: string; included: boolean }[];
+  /** The lines every card shows, in the same order on each plan. */
+  highlights: Feature[];
+  /** The rest, folded under "More features". */
+  more: Feature[];
 };
+
+export type Feature = { text: string; included: boolean };
 
 const n = (v: number | null | undefined, unit: string, unlimited = "Unlimited") =>
   v == null ? `${unlimited} ${unit}` : `${v.toLocaleString("en-US")} ${unit}`;
 
-function features(r: LimitsRow, code: PlanCode, extraStore: number | null, currency: string): Plan["features"] {
-  const f: Plan["features"] = [];
-  const stores = r.stores ?? 0;
-  const devices = r.devices_per_store ? `${r.devices} devices per store` : `up to ${r.devices ?? "unlimited"} device${r.devices === 1 ? "" : "s"}`;
-  f.push({ text: `${stores} store${stores === 1 ? "" : "s"} on ${devices}`, included: true });
-  if (code === "chain" && extraStore) f.push({ text: `More stores at ${currency} ${extraStore.toLocaleString("en-US")} each a month`, included: true });
-  f.push({ text: `${n(r.items, "items")}, ${r.suppliers == null ? "unlimited suppliers" : `${r.suppliers} suppliers`}`, included: true });
-  if (r.staff === 0) f.push({ text: "No staff accounts", included: false });
-  else {
-    const perms = r.staff_permissions === "presets" ? "ready-made roles" : r.staff_permissions === "custom" ? "custom permissions" : "store admins";
-    f.push({ text: `${r.staff == null ? "Unlimited" : r.staff} staff with ${perms}`, included: true });
-  }
-  f.push({ text: r.report_days == null ? "Full report history" : `Reports for the last ${r.report_days} days`, included: true });
-  if (!r.marketplace) f.push({ text: "Not listed on DolineMarket", included: false });
-  else f.push({ text: r.listings == null ? `Unlimited DolineMarket listings${r.featured_listings ? ", featured" : ""}` : `Sell on DolineMarket: ${r.listings} listings`, included: true });
-  if (r.promotions) f.push({ text: "Promotions and discounts", included: true });
-  if (r.pdf_export) f.push({ text: "PDF export of reports", included: true });
-  if (r.combined_reports) f.push({ text: "Combined reports across stores", included: true });
+const count = (v: number, unit: string) => `${v.toLocaleString("en-US")} ${unit}${v === 1 ? "" : "s"}`;
+
+function highlights(r: LimitsRow): Feature[] {
+  const devices = r.devices == null ? "unlimited devices" : r.devices_per_store ? `${count(r.devices, "device")} each` : count(r.devices, "device");
+  return [
+    { text: `${count(r.stores ?? 0, "store")}, ${devices}`, included: true },
+    { text: n(r.items, "items"), included: true },
+    r.staff === 0 ? { text: "No staff accounts", included: false } : { text: n(r.staff, "staff"), included: true },
+    r.marketplace ? { text: n(r.listings, "DolineMarket listings"), included: true } : { text: "No DolineMarket listings", included: false },
+    { text: n(r.lilli_messages, "Lilli messages a month"), included: true },
+  ];
+}
+
+function more(r: LimitsRow, code: PlanCode, extraStore: number | null, currency: string): Feature[] {
+  const f: string[] = [];
+  if (code === "chain" && extraStore) f.push(`Extra stores: ${currency} ${extraStore.toLocaleString("en-US")} a month each`);
+  f.push(n(r.suppliers, "suppliers"));
+  if (r.staff !== 0) f.push(r.staff_permissions === "presets" ? "Ready-made staff roles" : r.staff_permissions === "custom" ? "Custom staff permissions" : "Store admins");
+  f.push(r.report_days == null ? "Full report history" : `Last ${r.report_days} days of reports`);
+  if (r.featured_listings) f.push("Featured listings");
+  if (r.promotions) f.push("Promotions and discounts");
+  if (r.pdf_export) f.push("PDF reports");
+  if (r.combined_reports) f.push("Combined reports across stores");
   if (r.report_email_frequency !== "none") {
     const who = r.email_recipients == null ? "unlimited people" : `${r.email_recipients} ${r.email_recipients === 1 ? "person" : "people"}`;
-    f.push({ text: `${titleFreq(r.report_email_frequency)} report emails to ${who}`, included: true });
+    f.push(`${titleFreq(r.report_email_frequency)} report emails to ${who}`);
   }
-  if (r.log_days !== 0) f.push({ text: r.log_days == null ? "Unlimited activity log" : `${r.log_days === 365 ? "1-year" : `${r.log_days}-day`} activity log`, included: true });
-  f.push({ text: `Lilli: ${n(r.lilli_messages, "messages a month")}`, included: true });
-  f.push({ text: code === "free" ? "Backs up once a day" : "Backs up continuously", included: true });
-  return f;
+  if (r.log_days !== 0) f.push(r.log_days == null ? "Unlimited activity log" : `${r.log_days === 365 ? "1-year" : `${r.log_days}-day`} activity log`);
+  f.push(code === "free" ? "Daily backup" : "Continuous backup");
+  return f.map((text) => ({ text, included: true }));
 }
 
 function titleFreq(f: string) {
@@ -90,7 +99,8 @@ export async function getPlans(): Promise<Plan[]> {
       yearly: monthly * MONTHS_PER_YEAR_PRICE,
       currency,
       extraStore,
-      features: features(r, code, extraStore, currency),
+      highlights: highlights(r),
+      more: more(r, code, extraStore, currency),
     };
   });
 }
