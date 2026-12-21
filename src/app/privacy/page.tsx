@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Contact, LegalPage, LegalTable, Section } from "@/components/legal";
 
 // The Doline Store Privacy Policy, as published at
-// https://www.dolinesystems.com/products/doline-store/privacy (effective 19 December 2026).
+// https://www.dolinesystems.com/products/doline-store/privacy (effective 1 January 2027).
 // Keep the two in step: update both when the policy changes.
 
 export const metadata: Metadata = {
@@ -22,13 +22,13 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       intro="This policy explains what personal data Doline Store collects, why, who it goes to, and the choices you have."
-      effective={{ label: "19 December 2026", iso: "2026-12-19" }}
+      effective={{ label: "1 January 2027", iso: "2027-01-01" }}
       other={{ href: "/terms", label: "Terms of Service" }}
     >
       <Section title="1. Who we are and what this covers">
         <p>
           Doline Store is made by Doline Technologies Limited of Kampala, Uganda (&quot;we&quot;, &quot;us&quot;). This policy covers the Doline Store app on Android and
-          Windows, the cloud service it syncs with, and Lilli, its built-in assistant. It also covers visits to the Doline Store website, store.dolinesystems.com. DolineMarket, our app for shoppers, has its own privacy policy.
+          Windows, the cloud service it syncs with, and Lilli, its built-in assistant. It also covers the Doline Store website, store.dolinesystems.com, including signing in and paying for a plan there. DolineMarket, our app for shoppers, has its own privacy policy.
         </p>
         <p>
           Using Doline Store is also governed by our <Link href="/terms">Terms of Service</Link>.
@@ -49,8 +49,7 @@ export default function PrivacyPage() {
 
       <Section title="3. What we collect">
         <p>
-          We collect what you and your staff enter, what DolineMarket shoppers send with their orders, and a small amount of technical data the app needs to sync
-          and send notifications.
+          We collect what you and your staff enter, what you give us to pay for a plan, what DolineMarket shoppers send with their orders, and a small amount of technical data the app needs to sync and send notifications.
         </p>
         <LegalTable
           head={["Data", "What it includes", "Where it comes from", "Who can see it"]}
@@ -61,6 +60,7 @@ export default function PrivacyPage() {
               "You, or Google",
               "You, and the admins of stores you work in",
             ],
+            ["Plan payments", "The plan and period you pay for, the amount, the mobile money number charged and its network, when you paid, whether it went through, and the payment's reference", "You, and MTN or Airtel", "You; and us, to run your plan and help you with payments"],
             ["Store details", "Store name, category, description, address, map location, opening hours, delivery zones, payment methods, currencies, cover photo", "You", <Public key="p">on DolineMarket</Public>],
             ["Products and listings", "Items, descriptions, photos, prices, promotions, stock available", "You", <Public key="p">on DolineMarket when listed</Public>],
             [
@@ -90,12 +90,13 @@ export default function PrivacyPage() {
           ]}
         />
         <p>
-          <strong>We do not collect</strong> bank card or mobile-money credentials (the app records payments but does not process them), your phone&apos;s
-          contacts, your device&apos;s location, advertising identifiers, or analytics on how you use the app. Camera images used to scan barcodes are processed on the device and
-          not uploaded.
+          <strong>We do not collect</strong> your mobile money PIN or bank card details. When you pay for a plan, you approve it on your own phone with MTN MoMo or Airtel Money, and we are told only whether it went through. For your store&apos;s own sales, the app records payments but does not process them. We also do not collect your phone&apos;s contacts, your device&apos;s location, advertising identifiers, or analytics on how you use the app. Camera images used to scan barcodes are processed on the device and not uploaded.
         </p>
         <p>
           <strong>Our website.</strong> On store.dolinesystems.com we count visits with <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a>, to see which pages are useful. It records the page, the link that brought you there, the time, your approximate location (country, region and city), and your browser, operating system and type of device. It sets no cookies, we see only totals, and we do not use it to identify you. Visits are told apart by a code worked out from the web request, and each visitor session is discarded after 24 hours.
+        </p>
+        <p>
+          <strong>Signing in on our website.</strong> To see or pay for your plan on store.dolinesystems.com, you sign in to the same account you use in the app. Your browser keeps that sign-in for the one tab, until you sign out or close it. We do not use cookies for it.
         </p>
       </Section>
 
@@ -104,6 +105,9 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <strong>Run the service:</strong> sign you in, keep your store&apos;s records, and sync them between your devices.
+          </li>
+          <li>
+            <strong>Plan payments:</strong> take payment for the plan you choose, show you your payments and receipts, and sort out a payment that goes wrong.
           </li>
           <li>
             <strong>DolineMarket:</strong> publish the store details and products you list, and pass shoppers&apos; orders to your store.
@@ -131,7 +135,7 @@ export default function PrivacyPage() {
         <p>Under Uganda&apos;s Data Protection and Privacy Act, 2019, we rely on:</p>
         <ul>
           <li>
-            <strong>Contract:</strong> to provide Doline Store under our Terms of Service, which covers most of section 4;
+            <strong>Contract:</strong> to provide Doline Store under our Terms of Service, which covers most of section 4, including taking payment for a plan;
           </li>
           <li>
             <strong>Consent:</strong> for Google sign-in and push notifications. You can withdraw it in your Google account or your device&apos;s settings;
@@ -171,6 +175,9 @@ export default function PrivacyPage() {
             [<a key="l" href="https://cohere.com/privacy">Cohere</a>, "Finds the right part of the user manual for Lilli", "The text of your question", "Canada and the United States"],
             [<a key="l" href="https://www.upcitemdb.com">UPCitemdb</a>, "Looks up products by barcode", "The barcode number only", "United States"],
             [<a key="l" href="https://www.exchangerate-api.com">ExchangeRate-API</a>, "Hourly currency exchange rates", "No personal data", "United States"],
+            [<a key="l" href="https://www.mtn.co.ug/privacy-policy/">MTN MoMo</a>, "Takes your payment for a plan, if you pay with MTN", "The mobile money number you pay from, the amount, what the payment is for, and a payment reference", "Uganda, and where MTN processes payments"],
+            [<a key="l" href="https://www.airtel.co.ug">Airtel Money</a>, "Takes your payment for a plan, if you pay with Airtel", "The mobile money number you pay from, the amount, what the payment is for, and a payment reference", "Uganda, and where Airtel processes payments"],
+            [<a key="l" href="https://aws.amazon.com/privacy/">Amazon Web Services</a>, "Sends our emails, and passes payment requests to MTN MoMo and Airtel Money", "For emails, your email address and the email. For payments, the same details as MTN or Airtel, passed on without being stored", "Sweden (Stockholm)"],
           ]}
         />
         <p>Each provider handles the data under its own terms and privacy policy, linked above. We send each one only what it needs.</p>
@@ -206,6 +213,9 @@ export default function PrivacyPage() {
             app settings are in that user&apos;s part of the Windows registry. <strong>Uninstalling the app does not delete them.</strong> Delete the{" "}
             <code>.doline</code> folder to remove them.
           </li>
+          <li>
+            <strong>Our website:</strong> your sign-in is kept in the browser tab until you sign out or close it. Receipts you save or print are yours to look after.
+          </li>
         </ul>
         <p>Anyone who can use a device can see what the app shows on it. Lock your devices, give each staff member their own pass key, and use the app&apos;s automatic lock on shared tills.</p>
       </Section>
@@ -232,6 +242,9 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Activity log:</strong> kept for the life of the store, as its audit trail.
+          </li>
+          <li>
+            <strong>Plan payments:</strong> we keep the record of each payment, including the number charged, for as long as your account is open, and after that only where the law requires it.
           </li>
           <li>
             <strong>Closed accounts:</strong> when you ask us to close your account, we delete its stores&apos; data from our live systems within 90 days. Our
@@ -277,7 +290,7 @@ export default function PrivacyPage() {
 
       <Section title="13. Messages we send">
         <p>
-          We send emails and notifications that the service needs: sign-in codes, order and stock notifications, and important changes to Doline Store, these
+          We send emails and notifications that the service needs: sign-in codes, order and stock notifications, news about your plan, and important changes to Doline Store, these
           terms or this policy. You can turn off most notifications in the app&apos;s settings or your device&apos;s settings. We do not send marketing messages
           unless you have agreed to receive them, and every one will tell you how to stop.
         </p>

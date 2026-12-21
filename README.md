@@ -1,8 +1,9 @@
 # Doline Store — web
 
 The public website for **Doline Store**: the landing page, the download page, what's new in each
-release, the user manual, and the Terms of Service and Privacy Policy. There is no sign-in and no
-dashboard here: stores are run from the app, and every call to action leads to the download page.
+release, the user manual, the Terms of Service and Privacy Policy, and one signed-in page where owners
+pay for their plan. There is no dashboard here: stores are run from the app, and every call to action
+leads to the download page.
 
 Built with Next.js (App Router), TypeScript and Tailwind CSS v4, reading public tables from the
 Doline cloud (`doline-supabase`) with the publishable key. The look follows the DolineStore design
@@ -27,7 +28,19 @@ npm run dev                    # http://localhost:3000
 | Download (`/download`) | Newest `app_releases` row per platform, refreshed every 10 minutes. A platform with no release shows "Coming soon" |
 | What's new (`/whats-new?v=1.7.0`) | Every `app_releases` row; the dropdown defaults to the newest version |
 | User manual (`/docs`, `/docs/<chapter>`) | `content/manual/*.md`, built into static pages |
+| Your plan (`/plan`) | Signed in: `my_plan`, `plan_limits`, `plan_payments` and the `plan-payments` function |
 | Terms, Privacy | Copied from dolinesystems.com/products/doline-store; keep in step |
+
+**Paying for a plan** (`/plan`) runs in the browser with the owner's own session: Google, or a code by
+email. The session lasts until the tab is closed, and signing out ends this one only. The cloud works
+out the price, sends the prompt to the phone and changes the plan; the page shows what it's told.
+
+- Google needs `<site address>/plan` in Supabase under Authentication > URL Configuration > Redirect
+  URLs. Without it, Google returns to the wrong page. Codes by email need nothing.
+- Until a network is live only test accounts can pay; everyone else reads that it opens soon. So
+  nothing on the site links to the page yet. Add the links when payments open.
+- Google Play doesn't let the Android app link to a page that leads to payment, so never link to it
+  from the app.
 
 **Releasing an app version** needs nothing here: add its row to `app_releases` (the apps read the
 same table to offer updates) and the download and what's new pages pick it up once its
