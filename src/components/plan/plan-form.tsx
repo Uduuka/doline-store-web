@@ -63,6 +63,21 @@ export function PlanForm({ account, choice, onChange, config, unreachable, onRet
   const over = row ? overLimits(row, extra, mine.usage) : [];
   const ready = !!config?.available && !!row && !!msisdn && !!ofNumber && !mismatch && !closed && !endless && !starting;
 
+  // A greyed-out Pay says what it's waiting for.
+  const payLabel = starting
+    ? "Starting…"
+    : endless
+      ? "Nothing to pay"
+      : config && !config.available
+        ? "Payments open soon"
+        : closed
+          ? "Choose the other network"
+          : config && (!ofNumber || mismatch)
+            ? "Enter a number to pay"
+            : row && price != null
+              ? `Pay ${money(price, row.currency)}`
+              : "Pay";
+
   const blank = !choice.number.trim();
   const numberBad = closed || (!blank && (touched || !!msisdn) && (!ofNumber || mismatch));
   const hint = closed
@@ -227,8 +242,8 @@ export function PlanForm({ account, choice, onChange, config, unreachable, onRet
         </p>
       )}
 
-      <button className="btn btn-primary w-full" disabled={!ready}>
-        {starting ? "Starting…" : row && price != null ? `Pay ${money(price, row.currency)}` : "Pay"}
+      <button className="btn btn-primary w-full max-sm:tracking-normal" disabled={!ready}>
+        {payLabel}
       </button>
     </form>
   );
