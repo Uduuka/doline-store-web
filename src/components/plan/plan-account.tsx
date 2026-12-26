@@ -95,7 +95,9 @@ function SignedIn({ who }: { who: Who }) {
     load().then((a) => {
       if (!a) return;
       const p = a.plan.plan;
-      setChoice((c) => c ?? { plan: p === "free" ? "duka" : p, period: a.plan.period ?? "month", extraStores: a.extraStores, network: null, number: "" });
+      // Someone who last paid from Kenya starts there.
+      const country = a.payments.find((x) => x.status === "succeeded")?.provider === "mpesa" ? "KE" : "UG";
+      setChoice((c) => c ?? { country, plan: p === "free" ? "duka" : p, period: a.plan.period ?? "month", extraStores: a.extraStores, network: null, number: "" });
       // Reopened while a prompt is still on the phone: carry on waiting for it.
       const waiting = a.payments.find((x) => x.status === "pending" && Date.now() - Date.parse(x.created_at) < RESUME_MS);
       if (waiting) setCheckout((c) => (c.step === "choosing" ? { step: "waiting", payment: waiting, since: Date.parse(waiting.created_at) } : c));
