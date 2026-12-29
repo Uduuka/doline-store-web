@@ -95,7 +95,9 @@ function SignedIn({ who }: { who: Who }) {
     load().then((a) => {
       if (!a) return;
       const p = a.plan.plan;
-      setChoice((c) => c ?? { plan: p === "free" ? "duka" : p, period: a.plan.period ?? "month", extraStores: a.extraStores, network: null, number: "" });
+      // Someone who last paid from Kenya starts there.
+      const country = a.payments.find((x) => x.status === "succeeded")?.provider === "mpesa" ? "KE" : "UG";
+      setChoice((c) => c ?? { country, plan: p === "free" ? "duka" : p, period: a.plan.period ?? "month", extraStores: a.extraStores, network: null, number: "" });
       // Reopened while a prompt is still on the phone: carry on waiting for it.
       const waiting = a.payments.find((x) => x.status === "pending" && Date.now() - Date.parse(x.created_at) < RESUME_MS);
       if (waiting) setCheckout((c) => (c.step === "choosing" ? { step: "waiting", payment: waiting, since: Date.parse(waiting.created_at) } : c));
@@ -116,7 +118,8 @@ function SignedIn({ who }: { who: Who }) {
         load();
         return;
       }
-      setCheckout((c) => (c.step === "waiting" ? { ...c } : c)); // redraws, so a long wait shows
+      // Redraws, so a long wait shows, and what the network has said so far.
+      setCheckout((c) => (c.step === "waiting" ? { ...c, payment: p ?? c.payment } : c));
       timer = setTimeout(ask, POLL_MS);
     };
     timer = setTimeout(ask, POLL_MS);
@@ -239,22 +242,40 @@ function Current({ plan, extraStores }: { plan: MyPlan; extraStores: number }) {
 }
 
 function Waiting({ payment: p, long, onLeave }: { payment: Payment; long: boolean; onLeave: () => void }) {
+  // The network says nobody answered, but the cloud is still making sure (plan-payments, MPESA_TIMEOUT_MINUTES).
+  const checking = p.failure_reason === "timeout";
   return (
     <section ref={bringIntoView} role="status" className="card flex flex-col gap-4 sm:p-7">
       <div className="flex items-center gap-3">
         <span className="size-7 flex-none animate-spin rounded-full border-4 border-primary-container border-t-primary" aria-hidden="true" />
-        <h2 className="m-0 text-2xl font-extrabold text-ink-strong">Approve on your phone</h2>
+        <h2 className="m-0 text-2xl font-extrabold text-ink-strong">{checking ? "Checking your payment" : "Approve on your phone"}</h2>
       </div>
-      <p className="m-0 leading-relaxed">
-        {networkLabel(p.provider)} has sent a prompt to <strong>{localNumber(p.msisdn)}</strong> for <strong>{money(p.amount, p.currency)}</strong>. Enter your
-        PIN there to pay for {planText(p)}.
-      </p>
-      <p className="m-0 text-sm text-ink-2">No prompt yet? Check the phone is on, has signal and the number is right.</p>
-      {long && <Note>Still waiting for the phone. If you approved it, it can take a few minutes. Don&apos;t pay again yet.</Note>}
+      {checking ? (
+        <>
+          <p className="m-0 leading-relaxed">
+            {networkLabel(p.provider)} says nobody answered the prompt on <strong>{localNumber(p.msisdn)}</strong> for{" "}
+            <strong>{money(p.amount, p.currency)}</strong>. We&apos;re making sure it wasn&apos;t paid, which takes about 10 minutes.
+          </p>
+          <Note>Don&apos;t pay again yet, or you could be charged twice.</Note>
+        </>
+      ) : (
+        <>
+          <p className="m-0 leading-relaxed">
+            {networkLabel(p.provider)} has sent a prompt to <strong>{localNumber(p.msisdn)}</strong> for <strong>{money(p.amount, p.currency)}</strong>. Enter
+            your PIN there to pay for {planText(p)}.
+          </p>
+          <p className="m-0 text-sm text-ink-2">No prompt yet? Check the phone is on, has signal and the number is right.</p>
+        </>
+      )}
+      {long && !checking && <Note>Still waiting for the phone. If you approved it, it can take a few minutes. Don&apos;t pay again yet.</Note>}
       <button type="button" className="btn btn-tonal w-full" onClick={onLeave}>
         Leave it waiting
       </button>
-      <p className="m-0 text-sm text-ink-2">If you leave, the payment still goes through once it&apos;s approved, and your plan changes then.</p>
+      <p className="m-0 text-sm text-ink-2">
+        {checking
+          ? "If you leave, we keep checking. If it was paid, your plan changes by itself."
+          : "If you leave, the payment still goes through once it's approved, and your plan changes then."}
+      </p>
     </section>
   );
 }
