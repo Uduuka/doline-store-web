@@ -89,7 +89,7 @@ export function Contact({ closing }: { closing: string }) {
     <div className="flex flex-col gap-2 rounded-md bg-surface p-6">
       <p>Doline Technologies Limited, Kampala, Uganda</p>
       <p>
-        Email: <a href="mailto:davy.kyute@gmail.com">davy.kyute@gmail.com</a>
+        Email: <a href="mailto:info@dolinesystems.com">info@dolinesystems.com</a>
       </p>
       <p>
         Phone: <a href="tel:+256777921033">+256 777 921033</a>
