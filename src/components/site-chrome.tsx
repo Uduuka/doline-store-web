@@ -49,7 +49,7 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
           </div>
           <FooterCol title="PRODUCT" links={[[anchor("features"), "Features"], [anchor("pricing"), "Pricing"], ["/download", "Download"], ["/docs", "User manual"], ["/whats-new", "What's new"]]} />
           <FooterCol title="COMPANY" links={[["https://www.dolinesystems.com", "Doline Technologies"], ["/terms", "Terms of Service"], ["/privacy", "Privacy Policy"]]} />
-          <FooterCol title="CONTACT" links={[["tel:+256777921033", "+256 777 921 033"], ["https://wa.me/256777921033", "WhatsApp"], ["mailto:davy.kyute@gmail.com", "davy.kyute@gmail.com"]]} />
+          <FooterCol title="CONTACT" links={[["tel:+256777921033", "+256 777 921 033"], ["https://wa.me/256777921033", "WhatsApp"], ["mailto:info@dolinesystems.com", "info@dolinesystems.com"]]} />
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-white/20 pt-6 text-[13px] text-primary-container">
           <span>© {new Date().getFullYear()} Doline Technologies Limited · Kampala, Uganda</span>
