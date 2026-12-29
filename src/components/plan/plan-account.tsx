@@ -95,8 +95,8 @@ function SignedIn({ who }: { who: Who }) {
     load().then((a) => {
       if (!a) return;
       const p = a.plan.plan;
-      // Someone who last paid from Kenya starts there.
-      const country = a.payments.find((x) => x.status === "succeeded")?.provider === "mpesa" ? "KE" : "UG";
+      // Starts in the country of the latest plan payment, even one that failed: it may be tried again.
+      const country = a.payments[0]?.provider === "mpesa" ? "KE" : "UG";
       setChoice((c) => c ?? { country, plan: p === "free" ? "duka" : p, period: a.plan.period ?? "month", extraStores: a.extraStores, network: null, number: "" });
       // Reopened while a prompt is still on the phone: carry on waiting for it.
       const waiting = a.payments.find((x) => x.status === "pending" && Date.now() - Date.parse(x.created_at) < RESUME_MS);
