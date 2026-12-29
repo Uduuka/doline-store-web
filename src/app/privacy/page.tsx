@@ -60,7 +60,7 @@ export default function PrivacyPage() {
               "You, or Google",
               "You, and the admins of stores you work in",
             ],
-            ["Plan payments", "The plan and period you pay for, the amount, the mobile money number charged and its network, when you paid, whether it went through, and the payment's reference", "You, and MTN or Airtel", "You; and us, to run your plan and help you with payments"],
+            ["Plan payments", "The plan and period you pay for, the amount, the mobile money number charged and its network, when you paid, whether it went through, and the payment's reference", "You, and MTN, Airtel or Safaricom", "You; and us, to run your plan and help you with payments"],
             ["Store details", "Store name, category, description, address, map location, opening hours, delivery zones, payment methods, currencies, cover photo", "You", <Public key="p">on DolineMarket</Public>],
             ["Products and listings", "Items, descriptions, photos, prices, promotions, stock available", "You", <Public key="p">on DolineMarket when listed</Public>],
             [
@@ -90,7 +90,7 @@ export default function PrivacyPage() {
           ]}
         />
         <p>
-          <strong>We do not collect</strong> your mobile money PIN or bank card details. When you pay for a plan, you approve it on your own phone with MTN MoMo or Airtel Money, and we are told only whether it went through. For your store&apos;s own sales, the app records payments but does not process them. We also do not collect your phone&apos;s contacts, your device&apos;s location, advertising identifiers, or analytics on how you use the app. Camera images used to scan barcodes are processed on the device and not uploaded.
+          <strong>We do not collect</strong> your mobile money PIN or bank card details. When you pay for a plan, you approve it on your own phone with MTN MoMo, Airtel Money or, in Kenya, M-Pesa, and we are told only whether it went through. For your store&apos;s own sales, the app records payments but does not process them. We also do not collect your phone&apos;s contacts, your device&apos;s location, advertising identifiers, or analytics on how you use the app. Camera images used to scan barcodes are processed on the device and not uploaded.
         </p>
         <p>
           <strong>Our website.</strong> On store.dolinesystems.com we count visits with <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a>, to see which pages are useful. It records the page, the link that brought you there, the time, your approximate location (country, region and city), and your browser, operating system and type of device. It sets no cookies, we see only totals, and we do not use it to identify you. Visits are told apart by a code worked out from the web request, and each visitor session is discarded after 24 hours.
@@ -177,6 +177,7 @@ export default function PrivacyPage() {
             [<a key="l" href="https://www.exchangerate-api.com">ExchangeRate-API</a>, "Hourly currency exchange rates", "No personal data", "United States"],
             [<a key="l" href="https://www.mtn.co.ug/privacy-policy/">MTN MoMo</a>, "Takes your payment for a plan, if you pay with MTN", "The mobile money number you pay from, the amount, what the payment is for, and a payment reference", "Uganda, and where MTN processes payments"],
             [<a key="l" href="https://www.airtel.co.ug">Airtel Money</a>, "Takes your payment for a plan, if you pay with Airtel", "The mobile money number you pay from, the amount, what the payment is for, and a payment reference", "Uganda, and where Airtel processes payments"],
+            [<a key="l" href="https://www.safaricom.co.ke/dataprivacystatement/">Safaricom M-Pesa</a>, "Takes your payment for a plan, if you pay from Kenya with M-Pesa", "The mobile money number you pay from, the amount, what the payment is for, and a payment reference", "Kenya, and where Safaricom processes payments"],
             [<a key="l" href="https://aws.amazon.com/privacy/">Amazon Web Services</a>, "Sends our emails, and passes payment requests to MTN MoMo and Airtel Money", "For emails, your email address and the email. For payments, the same details as MTN or Airtel, passed on without being stored", "Sweden (Stockholm)"],
           ]}
         />
