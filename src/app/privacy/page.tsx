@@ -28,7 +28,7 @@ export default function PrivacyPage() {
       <Section title="1. Who we are and what this covers">
         <p>
           Doline Store is made by Doline Technologies Limited of Kampala, Uganda (&quot;we&quot;, &quot;us&quot;). This policy covers the Doline Store app on Android and
-          Windows, the cloud service it syncs with, and Lilli, its built-in assistant. It also covers the Doline Store website, store.dolinesystems.com, including signing in and paying for a plan there. DolineMarket, our app for shoppers, has its own privacy policy.
+          Windows, the cloud service it syncs with, and Lilli, its built-in assistant. It also covers the Doline Store website, store.dolinesystems.com, including signing in and paying for a plan there, and paying for a Doline Store plan on our payments website, pay.dolinesystems.com. DolineMarket, our app for shoppers, has its own privacy policy.
         </p>
         <p>
           Using Doline Store is also governed by our <Link href="/terms">Terms of Service</Link>.
@@ -93,10 +93,10 @@ export default function PrivacyPage() {
           <strong>We do not collect</strong> your mobile money PIN or bank card details. When you pay for a plan, you approve it on your own phone with MTN MoMo, Airtel Money or, in Kenya, M-Pesa, and we are told only whether it went through. For your store&apos;s own sales, the app records payments but does not process them. We also do not collect your phone&apos;s contacts, your device&apos;s location, advertising identifiers, or analytics on how you use the app. Camera images used to scan barcodes are processed on the device and not uploaded.
         </p>
         <p>
-          <strong>Our website.</strong> On store.dolinesystems.com we count visits with <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a>, to see which pages are useful. It records the page, the link that brought you there, the time, your approximate location (country, region and city), and your browser, operating system and type of device. It sets no cookies, we see only totals, and we do not use it to identify you. Visits are told apart by a code worked out from the web request, and each visitor session is discarded after 24 hours.
+          <strong>Our websites.</strong> On store.dolinesystems.com and pay.dolinesystems.com we count visits with <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a>, to see which pages are useful. It records the page, the link that brought you there, the time, your approximate location (country, region and city), and your browser, operating system and type of device. It sets no cookies, we see only totals, and we do not use it to identify you. Visits are told apart by a code worked out from the web request, and each visitor session is discarded after 24 hours.
         </p>
         <p>
-          <strong>Signing in on our website.</strong> To see or pay for your plan on store.dolinesystems.com, you sign in to the same account you use in the app. Your browser keeps that sign-in for the one tab, until you sign out or close it. We do not use cookies for it.
+          <strong>Signing in on our websites.</strong> To see or pay for your plan on store.dolinesystems.com or pay.dolinesystems.com, you sign in to the same account you use in the app. Your browser keeps that sign-in for the one tab, until you sign out or close it. We do not use cookies for it.
         </p>
       </Section>
 
@@ -215,7 +215,7 @@ export default function PrivacyPage() {
             <code>.doline</code> folder to remove them.
           </li>
           <li>
-            <strong>Our website:</strong> your sign-in is kept in the browser tab until you sign out or close it. Receipts you save or print are yours to look after.
+            <strong>Our websites:</strong> your sign-in is kept in the browser tab until you sign out or close it. Receipts you save or print are yours to look after.
           </li>
         </ul>
         <p>Anyone who can use a device can see what the app shows on it. Lock your devices, give each staff member their own pass key, and use the app&apos;s automatic lock on shared tills.</p>
