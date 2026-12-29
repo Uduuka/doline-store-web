@@ -233,7 +233,7 @@ export function failureText(reason: string | null): string {
     case "insufficient_funds":
       return "There wasn't enough money on that line. Top up, then try again.";
     case "timeout":
-      return "The prompt ran out before it was approved. Nothing was charged; try again.";
+      return "The prompt ran out before it was approved. Check your mobile money messages, and try again if you weren't charged.";
     case "unconfirmed":
       return "The network hasn't told us whether this payment went through. If you were charged, your plan starts by itself once it confirms. Check your mobile money messages before paying again.";
     case "unknown_number":
